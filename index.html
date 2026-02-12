@@ -2,171 +2,185 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>A Special Question ❤️</title>
-    <meta charset="UTF-8">
-    <style>
-        * { margin:0; padding:0; box-sizing:border-box; }
+<meta charset="UTF-8">
+<title>Forever With You ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    overflow:hidden;
+    font-family:'Segoe UI',sans-serif;
+    background:radial-gradient(circle,#ff4d6d,#ff99c8,#ffc2d1);
+    color:white;
+    text-align:center;
+}
 
-        body {
-            overflow:hidden;
-            font-family: 'Segoe UI', sans-serif;
-            background: radial-gradient(circle at center, #ff4d6d, #ff99c8, #ffc2d1);
-            color:white;
-            text-align:center;
-        }
+/* Question Section */
+#main{
+    position:absolute;
+    top:40%;
+    width:100%;
+}
 
-        /* Intro Screen */
-        #intro {
-            position:fixed;
-            width:100%;
-            height:100vh;
-            background:black;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            flex-direction:column;
-            z-index:10;
-            animation: fadeOut 3s ease-in-out 4s forwards;
-        }
+h1{
+    font-size:60px;
+    animation:pulse 2s infinite;
+}
 
-        #intro h1 {
-            font-size:50px;
-            animation: glow 2s infinite alternate;
-        }
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
 
-        @keyframes glow {
-            from { text-shadow:0 0 10px #ff4d6d; }
-            to { text-shadow:0 0 30px #ff99c8; }
-        }
+button{
+    padding:15px 40px;
+    font-size:22px;
+    margin:20px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
 
-        @keyframes fadeOut {
-            to { opacity:0; visibility:hidden; }
-        }
+#yesBtn{background:#ff006e;color:white;}
+#noBtn{background:black;color:white;}
 
-        /* Main Content */
-        #main {
-            margin-top:150px;
-        }
+button:hover{transform:scale(1.1);}
 
-        h2 {
-            font-size:55px;
-            margin-bottom:40px;
-            animation: pulse 2s infinite;
-        }
+/* Floating Roses & Hearts */
+.float{
+    position:absolute;
+    animation:fall linear infinite;
+}
 
-        @keyframes pulse {
-            0% { transform:scale(1); }
-            50% { transform:scale(1.05); }
-            100% { transform:scale(1); }
-        }
+@keyframes fall{
+    0%{transform:translateY(-10vh) rotate(0deg);opacity:1;}
+    100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
 
-        button {
-            padding:15px 40px;
-            font-size:22px;
-            margin:20px;
-            border:none;
-            border-radius:30px;
-            cursor:pointer;
-            transition:0.3s;
-        }
+/* Popup */
+#popup{
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    height:100vh;
+    background:rgba(0,0,0,0.85);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:100;
+    text-align:center;
+}
 
-        #yesBtn { background:#ff006e; color:white; }
-        #noBtn { background:black; color:white; }
+#popupMessage{
+    font-size:40px;
+    max-width:80%;
+}
 
-        button:hover { transform:scale(1.1); }
+/* Fireworks */
+.firework{
+    position:absolute;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    animation:explode 1s ease-out forwards;
+}
 
-        /* Floating animation */
-        .float {
-            position:absolute;
-            font-size:30px;
-            animation: floatUp linear infinite;
-        }
-
-        @keyframes floatUp {
-            from { transform:translateY(100vh) rotate(0deg); opacity:1; }
-            to { transform:translateY(-10vh) rotate(360deg); opacity:0; }
-        }
-
-        /* Final Proposal */
-        #final {
-            display:none;
-            margin-top:100px;
-            animation:fadeIn 3s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from{opacity:0;}
-            to{opacity:1;}
-        }
-
-        .bigHeart {
-            font-size:120px;
-            animation:heartbeat 1s infinite;
-        }
-
-        @keyframes heartbeat {
-            0%{transform:scale(1);}
-            25%{transform:scale(1.2);}
-            50%{transform:scale(1);}
-            75%{transform:scale(1.2);}
-            100%{transform:scale(1);}
-        }
-
-    </style>
+@keyframes explode{
+    from{transform:scale(1);opacity:1;}
+    to{transform:scale(15);opacity:0;}
+}
+</style>
 </head>
 
 <body>
 
-<div id="intro">
-    <h1>✨ A Special Surprise For You ✨</h1>
-    <p style="margin-top:20px;font-size:20px;">Get Ready... ❤️</p>
-</div>
-
 <div id="main">
-    <h2 id="question">Do You Love Me? ❤️</h2>
+    <h1>Do You Love Me? ❤️</h1>
     <button id="yesBtn" onclick="yesClick()">YES</button>
     <button id="noBtn" onclick="noClick()">NO</button>
 </div>
 
-<div id="final">
-    <div class="bigHeart">💍❤️</div>
-    <h2>You Are My Forever 💖</h2>
-    <p style="font-size:28px; margin-top:20px;">
-        From this moment to eternity,<br>
-        I promise to love you endlessly,<br>
-        cherish every smile,<br>
-        and hold your hand through every heartbeat. 🌹✨<br><br>
-        Will you stay with me forever? 💕
-    </p>
+<div id="popup">
+    <div id="popupMessage"></div>
 </div>
 
 <script>
-    const emojis = ["❤️","🌹","💖","🌸","💕","💘"];
 
-    function createFloating() {
-        for(let i=0;i<80;i++){
-            let span=document.createElement("span");
-            span.className="float";
-            span.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
-            span.style.left=Math.random()*100+"vw";
-            span.style.animationDuration=(5+Math.random()*5)+"s";
-            span.style.fontSize=(20+Math.random()*30)+"px";
-            document.body.appendChild(span);
+// MORE Roses & Colorful Hearts
+const emojis=["🌹","🌸","💐","❤️","💖","💕","💘","💝"];
+function createFloating(){
+    for(let i=0;i<150;i++){
+        let span=document.createElement("span");
+        span.className="float";
+        span.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+        span.style.left=Math.random()*100+"vw";
+        span.style.fontSize=(20+Math.random()*40)+"px";
+        span.style.animationDuration=(5+Math.random()*5)+"s";
+        document.body.appendChild(span);
+    }
+}
+createFloating();
+
+// Evil On-Screen Popup
+function noClick(){
+    let popup=document.getElementById("popup");
+    let msg=document.getElementById("popupMessage");
+    popup.style.display="flex";
+    msg.innerHTML="😈 Wrong Click... Love Always Wins! Try Again ❤️";
+    setTimeout(()=>{popup.style.display="none";},2000);
+}
+
+// Fireworks
+function createFirework(x,y){
+    for(let i=0;i<30;i++){
+        let fw=document.createElement("div");
+        fw.className="firework";
+        fw.style.backgroundColor="hsl("+Math.random()*360+",100%,50%)";
+        fw.style.left=x+"px";
+        fw.style.top=y+"px";
+        document.body.appendChild(fw);
+        setTimeout(()=>fw.remove(),1000);
+    }
+}
+
+// Word-by-word proposal
+function showProposal(){
+    let popup=document.getElementById("popup");
+    let msg=document.getElementById("popupMessage");
+    popup.style.display="flex";
+    msg.innerHTML="";
+    
+    let text="You are my today, my tomorrow, and my forever. Will you stay with me forever? 💍❤️";
+    let words=text.split(" ");
+    let i=0;
+    
+    function typeWord(){
+        if(i<words.length){
+            msg.innerHTML+=words[i]+" ";
+            i++;
+            setTimeout(typeWord,300);
         }
     }
+    typeWord();
+}
 
-    function yesClick(){
-        document.getElementById("main").style.display="none";
-        document.getElementById("final").style.display="block";
-        document.body.style.background="radial-gradient(circle at center, #ff006e, #ff4d6d, #ff99c8)";
+// YES Click
+function yesClick(){
+    document.getElementById("main").style.display="none";
+    document.body.style.background="black";
+    
+    // Fireworks burst multiple times
+    for(let i=0;i<8;i++){
+        setTimeout(()=>{
+            createFirework(Math.random()*window.innerWidth,Math.random()*window.innerHeight);
+        },i*400);
     }
+    
+    setTimeout(showProposal,1500);
+}
 
-    function noClick(){
-        document.body.style.background="black";
-        alert("😈 Wrong Click... Love Always Wins! Try Again ❤️");
-    }
-
-    createFloating();
 </script>
 
 </body>
